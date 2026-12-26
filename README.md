@@ -14,7 +14,7 @@ Hors-champ est un utilitaire Windows natif : il repère les applications dont un
 
 - Windows 10 (version 1809 ou ultérieure) ou Windows 11, en 64 bits.
 - Un seul fichier de moins de 400 Ko, sans installation : aucune dépendance à .NET, aucune DLL tierce, aucun runtime à installer.
-- **Pas d’écran de chargement** : ni splash, ni spinner, ni attente artificielle. L’interface s’affiche directement avec sa liste déjà remplie.
+- L’interface s’affiche directement avec sa liste déjà remplie.
 - L’exécutable n’est pas signé numériquement : Windows peut afficher un avertissement SmartScreen. Choisissez « Informations complémentaires » puis « Exécuter quand même », ou compilez depuis les sources.
 
 ## Utilisation

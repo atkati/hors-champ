@@ -1,0 +1,43 @@
+name: Version publiée
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  publier:
+    runs-on: windows-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Compiler et tester
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
+
+      - name: Préparer les fichiers
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item build/Release/HorsChamp.exe dist/HorsChamp.exe
+          $hash = (Get-FileHash dist/HorsChamp.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  HorsChamp.exe" | Set-Content -Encoding ascii dist/HorsChamp.exe.sha256
+          Copy-Item CHANGELOG.md dist/CHANGELOG.md
+
+      - name: Créer ou compléter la release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag dist/HorsChamp.exe dist/HorsChamp.exe.sha256 dist/CHANGELOG.md --clobber
+          } else {
+            gh release create $tag dist/HorsChamp.exe dist/HorsChamp.exe.sha256 dist/CHANGELOG.md --title "Hors-champ $tag" --notes-file CHANGELOG.md --latest
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

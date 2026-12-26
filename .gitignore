@@ -1,0 +1,22 @@
+# Build CMake / Visual Studio
+/build/
+/out/
+/dist/
+/.vs/
+CMakeUserPresets.json
+*.user
+*.suo
+*.sln.docstates
+
+# Journaux et fichiers de travail
+*.log
+horschamp-debug.log
+docs/captures/_*.png
+*.tmp
+*.pdb
+*.ilk
+
+# Systeme
+Thumbs.db
+desktop.ini
+.DS_Store

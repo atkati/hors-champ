@@ -1,0 +1,27 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  construire-et-tester:
+    runs-on: windows-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Compiler et tester
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
+
+      - name: Publier l’exécutable
+        uses: actions/upload-artifact@v4
+        with:
+          name: HorsChamp-windows-x64
+          path: build/Release/HorsChamp.exe
+          if-no-files-found: error
